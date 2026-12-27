@@ -1,10 +1,15 @@
 # 来源和许可 · Credits
 
+## 本项目自己的部分
+
+代码用 MIT（`LICENSE`），伴读、注释、地点说明和 `research/` 用 CC BY-SA 4.0（`LICENSE-CONTENT`），署名写 Niklas Song，附上 https://github.com/Nik1as1/ulysses-dublin-map 。下面这些不在这两个许可里，各按各的。
+
 ## 文字、地图、程序
 
 - **英文原文 / Text：** Project Gutenberg，[Ulysses, #4300](https://www.gutenberg.org/ebooks/4300)，公版。每段的通用行号参照 [Open Editions](https://github.com/open-editions/corpus-joyce-ulysses-tei) 的版本对出来；那一版的文字有版权声明，这里没有收录。要重跑 `scripts/build_text.py`，请自己去那里下载，放进 `source/tei/`。
-- **老地图 / Old map：** 英国军械测量局六英寸图，1906–09 年修订，Courtesy of the National Library of Scotland，<https://maps.nls.uk/>。仓库里不含地图文件，打开网页时才从对方的服务器读取；演示图里能看到一小部分。爱尔兰这一层的再利用条款还没有向图书馆确认，要拿去商用或另外发布，请先问他们。
+- **老地图 / Old map：** 英国军械测量局六英寸图，1906–09 年修订，Courtesy of the National Library of Scotland，<https://maps.nls.uk/>。仓库里不含地图文件，打开网页时（在线版也一样）才从对方的服务器读取；演示图里能看到一小部分。爱尔兰这一层的再利用条款还没有向图书馆确认，要拿去商用或另外发布，请先问他们。
 - **现代地图 / Modern map：** [OpenFreeMap](https://openfreemap.org/)，© [OpenMapTiles](https://openmaptiles.org/)，数据来自 © [OpenStreetMap](https://www.openstreetmap.org/copyright) 贡献者。
+- **地点坐标：** 一部分取自 OpenStreetMap，按 [ODbL](https://opendatacommons.org/licenses/odbl/1-0/) 使用；其余参照研究资料和老地图定的。
 - **地图程序：** [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js)，许可见 `app/vendor/LICENSE.txt`。
 - **英文字体：** Atkinson Hyperlegible Next，SIL OFL，许可见 `app/vendor/fonts/OFL.txt`。
 

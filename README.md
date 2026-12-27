@@ -6,6 +6,10 @@
 
 给读不下去《尤利西斯》的人：一边是中文伴读，一边是 1904 年 6 月 16 日的都柏林。
 
+### [▶ 在线打开](https://nik1as1.github.io/ulysses-dublin-map/)
+
+不用安装，电脑和手机都能用。
+
 **简体中文** · [English](README.en.md)
 
 <img src="docs/demo.gif" width="900" alt="第三章：现代地图慢慢变成 1906–09 年的老地图，街区变回沙滩，斯蒂芬的路线不动">
@@ -23,9 +27,9 @@
 
 《尤利西斯》写的是一座真城市里的一天，街名、店铺、桥都对得上。知道人在哪、话是谁说的，这本书就好读多了。
 
-## 三步打开
+## 在自己电脑上跑
 
-不用安装依赖，有 Python 3 就行。看地图要联网。
+只想看的话，[直接打开在线版](https://nik1as1.github.io/ulysses-dublin-map/)。想改内容、自己跑一份，有 Python 3 就行，不用装别的。看地图要联网。
 
 ```bash
 git clone https://github.com/Nik1as1/ulysses-dublin-map.git
@@ -43,7 +47,7 @@ python3 serve.py
 | **新老地图** | 现代地图和 1906–09 年的老地图一键切换，也能调浓淡叠着看 |
 | **中文伴读** | 一段一段讲发生了什么。难处点一下出注释，英文原文带行号，点开才显示 |
 | **地点卡片** | 书里在这里发生了什么，当年是什么样，今天还在不在。部分地点有新老照片，有几组能拖着对比 |
-| **我在哪** | 地图显示你的位置，走到书里的地点附近会提醒你打卡（手机上要先按下面的步骤设置） |
+| **我在哪** | 地图显示你的位置，走到书里的地点附近会提醒你打卡。位置只在你的浏览器里算，本项目不收集 |
 | **手机和电脑** | 两种版面都做了。打卡记录只存在你自己的浏览器里 |
 
 <div align="center">
@@ -68,15 +72,13 @@ python3 serve.py
 要改内容，看 `app/data/`：`ep01.js` 到 `ep09.js` 是伴读，`places.js` 是地点。改完跑 `python3 -I scripts/check.py`，它会核对引文、行号和地点。
 
 <details>
-<summary><b>在 iPhone 上用</b></summary>
+<summary><b>在手机上用</b></summary>
 
-在 Mac 上双击 `手机打开.command`，手机连同一个 Wi-Fi，用相机扫码。
+用手机浏览器打开[在线版](https://nik1as1.github.io/ulysses-dublin-map/)。iPhone 在 Safari 里点“分享”，再点“添加到主屏幕”，就能像 App 一样用。
 
-- 第一个码能读书、看地图，不能定位。
-- 第二个码能定位。证书是你的 Mac 自己做的，所以 Safari 会警告一次，照页面上写的点过去。
-- 只在自己家的 Wi-Fi 用。
+自己跑的那一份也能给手机看：在 Mac 上双击 `手机打开.command`，手机连同一个 Wi-Fi，用相机扫码。只在自己家的 Wi-Fi 用。
 
-**带到街上用：** 要在 Mac 和手机上都装 [Tailscale](https://tailscale.com/)，登录同一个账号。让 `python3 serve.py` 开着，再跑 `tailscale serve --bg --https=8443 1904`，手机打开它给出的网址就能定位。不用了就跑 `tailscale serve --https=8443 off`。Mac 要一直开着。这一条还没有实际走过。
+打卡记录只存在当时用的浏览器里，换手机、换网址前，先在“地点和打卡”里导出。
 
 </details>
 
@@ -84,6 +86,10 @@ python3 serve.py
 
 英文是[古登堡计划](https://www.gutenberg.org/ebooks/4300)的公版文字。老地图来自[苏格兰国家图书馆](https://maps.nls.uk/)，现代地图来自 [OpenFreeMap](https://openfreemap.org/) 和 [OpenStreetMap](https://www.openstreetmap.org/copyright)，地图程序是 [MapLibre](https://maplibre.org/)。每张照片的作者和许可见 [CREDITS.md](CREDITS.md)。
 
-本项目自己的代码和伴读文字还没有定许可，第三方内容各按各的许可。
+## 许可
+
+- **代码：** [MIT](LICENSE)，随便用，保留署名就行。
+- **伴读、注释、地点说明和 `research/`：** [CC BY-SA 4.0](LICENSE-CONTENT)，可以转载、可以改，要署名，改过的也用同样的许可。
+- **不在上面两条里的：** 英文原文是公版；照片、地图、字体和 MapLibre 各按各的许可；一部分地点坐标来自 OpenStreetMap，按 [ODbL](https://opendatacommons.org/licenses/odbl/1-0/) 使用。细节见 [CREDITS.md](CREDITS.md)。
 
 如果它帮你多读了一章，点个 ⭐，让下一个卡在第三章的人也能找到。

@@ -43,6 +43,7 @@ export function render() {
   } else h += `<p>${c.sum}</p><p class="box">这一章的伴读和打卡点还没做，地图上先标出它主要发生在哪里。</p></div>`
   const nx = CH[c.n]
   h += `<div class="next">${c.n > 1 ? `<button type="button" class="btn" data-c="${c.n - 1}">上一章</button>` : ''}${nx ? `<button type="button" class="btn solid" data-c="${nx.n}">下一章：${nx.zh}</button>` : ''}</div>`
+  h += `<p class="about">伴读和注释是 Claude 写的，没有专家审过。<a href="https://github.com/Nik1as1/ulysses-dublin-map/issues" target="_blank" rel="noopener">发现错处，点这里说</a> · <a href="https://github.com/Nik1as1/ulysses-dublin-map/blob/main/CREDITS.md" target="_blank" rel="noopener">来源和许可</a></p>`
   $('text').innerHTML = h
   $('text').querySelectorAll('.beat').forEach((el, i) => { beats[i].el = el })
   $('text').querySelectorAll('[data-en]').forEach(d => d.addEventListener('toggle', () => { if (d.open) fillEnglish(d) }))

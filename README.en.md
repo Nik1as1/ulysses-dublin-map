@@ -6,6 +6,10 @@
 
 A Chinese reading companion to Joyce's *Ulysses*, set beside the Dublin of 16 June 1904.
 
+### [▶ Open it online](https://nik1as1.github.io/ulysses-dublin-map/)
+
+Nothing to install. Works on desktop and phone.
+
 [简体中文](README.md) · **English**
 
 <img src="docs/demo.gif" width="900" alt="Episode 3: the modern map fades into the 1906–09 Ordnance Survey map and streets turn back into strand">
@@ -18,9 +22,9 @@ A Chinese reading companion to Joyce's *Ulysses*, set beside the Dublin of 16 Ju
 
 **The interface, commentary and notes are in Chinese.** The English text of episodes 1–9 is included, with line numbers.
 
-## Run it
+## Run your own copy
 
-You need Python 3 and an internet connection for the map tiles. There is nothing to install.
+Just want to read? [Use the online version](https://nik1as1.github.io/ulysses-dublin-map/). To change things locally you only need Python 3, plus an internet connection for the map tiles.
 
 ```bash
 git clone https://github.com/Nik1as1/ulysses-dublin-map.git
@@ -35,7 +39,7 @@ It opens `http://127.0.0.1:1904` in your browser.
 - **Follows the text.** Scroll, and the map flies to the next place. Places a character reaches, only sees, or only thinks of are drawn differently.
 - **Fades between two Dublins.** Modern map and Ordnance Survey six-inch map, revised 1906–09.
 - **Explains places.** What happens there in the book, what it was then, what is there now, with some old and new photos you can drag to compare.
-- **Knows where you are.** It shows your position and nearby places from the book. On a phone this needs the setup described in the Chinese README. So far it has only been tested with simulated positions.
+- **Knows where you are.** It shows your position and nearby places from the book. Your position is used only inside your browser; this project does not collect it. So far this has only been tested with simulated positions.
 
 ## Status
 
@@ -49,4 +53,8 @@ The commentary was written by Claude and checked line by line against the Englis
 
 Text from [Project Gutenberg](https://www.gutenberg.org/ebooks/4300). Old map from the [National Library of Scotland](https://maps.nls.uk/). Modern map from [OpenFreeMap](https://openfreemap.org/) and [OpenStreetMap](https://www.openstreetmap.org/copyright), drawn with [MapLibre](https://maplibre.org/). Photo authors and licences are in [CREDITS.md](CREDITS.md).
 
-No licence has been chosen yet for this project's own code and commentary. Third-party material keeps its own licence.
+## Licence
+
+- **Code:** [MIT](LICENSE).
+- **Commentary, notes, place descriptions and `research/`:** [CC BY-SA 4.0](LICENSE-CONTENT).
+- **Not covered by these two:** the English text is in the public domain; photos, maps, the font and MapLibre keep their own licences; some place coordinates come from OpenStreetMap and are used under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). See [CREDITS.md](CREDITS.md).
