@@ -419,7 +419,7 @@ export default {
   "licence": "Public domain",
   "licence_url": "",
   "page": "https://commons.wikimedia.org/wiki/File:Sackville_Street_and_O%27Connell_Bridge,_Dublin._County_Dublin,_Ireland-LCCN2002717398.jpg",
-  "changed": "裁掉白边、缩小"
+  "changed": "裁边、缩小"
  },
  "ballast_now": {
   "src": "photos/ballast_now.jpg",
@@ -441,7 +441,7 @@ export default {
   "licence": "Public domain",
   "licence_url": "",
   "page": "https://commons.wikimedia.org/wiki/File:College_Green,_Dublin._County_Dublin,_Ireland-LCCN2002717401.jpg",
-  "changed": "裁掉白边、缩小"
+  "changed": "裁边、缩小"
  },
  "brownthomas_old": {
   "src": "photos/brownthomas_old.jpg",
@@ -474,6 +474,117 @@ export default {
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Irisches_Nationalmuseum_f%C3%BCr_Arch%C3%A4ologie_in_Dublin,_Irland_(au%C3%9Fen)_2024-07-22.jpg",
+  "changed": "缩小"
+ },
+ "nli_old": {
+  "src": "photos/nli_old.jpg",
+  "w": 1185,
+  "h": 706,
+  "date": "1907 年出版",
+  "author": "瑞典《北欧百科全书》插图",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Dublin,_Nationalbiblioteket,_Nordisk_familjebok.jpg",
+  "changed": "缩小"
+ },
+ "nli_portico": {
+  "src": "photos/nli_portico.jpg",
+  "w": 1200,
+  "h": 803,
+  "date": "2013 年",
+  "author": "Jean Housen",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:20130810_dublin216.JPG",
+  "changed": "缩小"
+ },
+ "nli_stairs": {
+  "src": "photos/nli_stairs.jpg",
+  "w": 1200,
+  "h": 1006,
+  "date": "2020 年",
+  "author": "Sailko",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dublino,_national_library_of_ireland,_atrio_01.jpg",
+  "changed": "缩小"
+ },
+ "nli_dome": {
+  "src": "photos/nli_dome.jpg",
+  "w": 1200,
+  "h": 1600,
+  "date": "2023 年",
+  "author": "PineTreeBlues",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:NLI_Reading_Room.jpg",
+  "changed": "缩小"
+ },
+ "kildare_old": {
+  "src": "photos/kildare_old.jpg",
+  "w": 1200,
+  "h": 898,
+  "date": "1897–1904 年",
+  "author": "J. J. Clarke",
+  "licence": "No restrictions",
+  "licence_url": "https://www.flickr.com/commons/usage/",
+  "page": "https://commons.wikimedia.org/wiki/File:Kildare_Street,_Dublin.jpg",
+  "changed": "裁边、缩小"
+ },
+ "cottage_old": {
+  "src": "photos/cottage_old.jpg",
+  "w": 1200,
+  "h": 880,
+  "date": "1890–1900 年",
+  "author": "作者不详，美国国会图书馆藏",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Ann_Hathaway%27s_Cottage,_Stratford-on-Avon,_England-LCCN2002708134.jpg",
+  "changed": "裁边、缩小"
+ },
+ "cottage_now": {
+  "src": "photos/cottage_now.jpg",
+  "w": 1200,
+  "h": 802,
+  "date": "2022 年",
+  "author": "Philip Halling",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anne_Hathaway%27s_Cottage_-_geograph.org.uk_-_7228019.jpg",
+  "changed": "缩小"
+ },
+ "globe_old": {
+  "src": "photos/globe_old.jpg",
+  "w": 1200,
+  "h": 1360,
+  "date": "十七世纪版画",
+  "author": "可能是 C. J. Visscher",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Globe_Theatre_from_the_Long_Antwerp_View_of_London.jpg",
+  "changed": "缩小",
+  "pos": "50% 0%"
+ },
+ "globe_plaque": {
+  "src": "photos/globe_plaque.jpg",
+  "w": 1200,
+  "h": 878,
+  "date": "2021 年",
+  "author": "Ethan Doyle White",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plaque_marking_the_Location_of_the_Globe_Theatre_(01).jpg",
+  "changed": "缩小"
+ },
+ "newplace_now": {
+  "src": "photos/newplace_now.jpg",
+  "w": 1200,
+  "h": 802,
+  "date": "2024 年",
+  "author": "Philip Halling",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Knot_Garden_in_New_Place_-_geograph.org.uk_-_7753629.jpg",
   "changed": "缩小"
  }
 }

@@ -56,9 +56,19 @@
 | `gpo_old.jpg` | 约 1900 年 | William Lawrence 照相馆 | [No restrictions](https://www.flickr.com/commons/usage/) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:G.P.O._and_Nelson%27s_Pillar,_Sackville_St,_Dublin_by_Lawrence.jpg) |
 | `pillar_top.jpg` | 约 1921 年 | 作者不详，爱尔兰国家图书馆藏 | [No restrictions](https://www.flickr.com/commons/usage/) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:View_from_top_of_Nelson%27s_Pillar,_Sackville_Street_(O%27Connell_Street),_Dublin_(5786212550).jpg) |
 | `metropole_old.jpg` | 1893–1900 年 | Robert French | [No restrictions](https://www.flickr.com/commons/usage/) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:Metropole_Hotel,_Dublin.jpg) |
-| `ocbridge_old.jpg` | 1890–1900 年 | 作者不详，美国国会图书馆藏 | Public domain | 裁掉白边、缩小 | [原图](https://commons.wikimedia.org/wiki/File:Sackville_Street_and_O%27Connell_Bridge,_Dublin._County_Dublin,_Ireland-LCCN2002717398.jpg) |
+| `ocbridge_old.jpg` | 1890–1900 年 | 作者不详，美国国会图书馆藏 | Public domain | 裁边、缩小 | [原图](https://commons.wikimedia.org/wiki/File:Sackville_Street_and_O%27Connell_Bridge,_Dublin._County_Dublin,_Ireland-LCCN2002717398.jpg) |
 | `ballast_now.jpg` | 2023 年 | Conoronmaps | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:Ballast_House,_Aston_Quay.jpg) |
-| `college_old.jpg` | 1890–1900 年 | 作者不详，美国国会图书馆藏 | Public domain | 裁掉白边、缩小 | [原图](https://commons.wikimedia.org/wiki/File:College_Green,_Dublin._County_Dublin,_Ireland-LCCN2002717401.jpg) |
+| `college_old.jpg` | 1890–1900 年 | 作者不详，美国国会图书馆藏 | Public domain | 裁边、缩小 | [原图](https://commons.wikimedia.org/wiki/File:College_Green,_Dublin._County_Dublin,_Ireland-LCCN2002717401.jpg) |
 | `brownthomas_old.jpg` | 1887 年版画 | 《都柏林的工商业》插图，W. Miller 画 | [No restrictions](https://www.flickr.com/commons/usage/) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:Brown_Thomas_1887.jpg) |
 | `davy_now.jpg` | 2004 年 | DanMS | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:DavyByrnesPubDublin.jpg) |
 | `museum_now.jpg` | 2024 年 | Holger Uwe Schmitt | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:Irisches_Nationalmuseum_f%C3%BCr_Arch%C3%A4ologie_in_Dublin,_Irland_(au%C3%9Fen)_2024-07-22.jpg) |
+| `nli_old.jpg` | 1907 年出版 | 瑞典《北欧百科全书》插图 | Public domain | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:Dublin,_Nationalbiblioteket,_Nordisk_familjebok.jpg) |
+| `nli_portico.jpg` | 2013 年 | Jean Housen | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:20130810_dublin216.JPG) |
+| `nli_stairs.jpg` | 2020 年 | Sailko | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:Dublino,_national_library_of_ireland,_atrio_01.jpg) |
+| `nli_dome.jpg` | 2023 年 | PineTreeBlues | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:NLI_Reading_Room.jpg) |
+| `kildare_old.jpg` | 1897–1904 年 | J. J. Clarke | [No restrictions](https://www.flickr.com/commons/usage/) | 裁边、缩小 | [原图](https://commons.wikimedia.org/wiki/File:Kildare_Street,_Dublin.jpg) |
+| `cottage_old.jpg` | 1890–1900 年 | 作者不详，美国国会图书馆藏 | Public domain | 裁边、缩小 | [原图](https://commons.wikimedia.org/wiki/File:Ann_Hathaway%27s_Cottage,_Stratford-on-Avon,_England-LCCN2002708134.jpg) |
+| `cottage_now.jpg` | 2022 年 | Philip Halling | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:Anne_Hathaway%27s_Cottage_-_geograph.org.uk_-_7228019.jpg) |
+| `globe_old.jpg` | 十七世纪版画 | 可能是 C. J. Visscher | Public domain | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:The_Globe_Theatre_from_the_Long_Antwerp_View_of_London.jpg) |
+| `globe_plaque.jpg` | 2021 年 | Ethan Doyle White | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:Plaque_marking_the_Location_of_the_Globe_Theatre_(01).jpg) |
+| `newplace_now.jpg` | 2024 年 | Philip Halling | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | 缩小 | [原图](https://commons.wikimedia.org/wiki/File:Knot_Garden_in_New_Place_-_geograph.org.uk_-_7753629.jpg) |

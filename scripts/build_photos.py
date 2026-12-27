@@ -52,6 +52,17 @@ F = {
  'brownthomas_old': ('Brown Thomas 1887.jpg', 1280, '1887 年版画'),
  'davy_now': ('DavyByrnesPubDublin.jpg', 1280, '2004 年'),
  'museum_now': ('Irisches Nationalmuseum für Archäologie in Dublin, Irland (außen) 2024-07-22.jpg', 1280, '2024 年'),
+ # 第 9 章
+ 'nli_old': ('Dublin, Nationalbiblioteket, Nordisk familjebok.jpg', 0, '1907 年出版'),
+ 'nli_portico': ('20130810 dublin216.JPG', 1280, '2013 年'),
+ 'nli_stairs': ('Dublino, national library of ireland, atrio 01.jpg', 1280, '2020 年'),
+ 'nli_dome': ('NLI Reading Room.jpg', 0, '2023 年'),
+ 'kildare_old': ('Kildare Street, Dublin.jpg', 1280, '1897–1904 年'),
+ 'cottage_old': ("Ann Hathaway's Cottage, Stratford-on-Avon, England-LCCN2002708134.jpg", 1280, '1890–1900 年'),
+ 'cottage_now': ("Anne Hathaway's Cottage - geograph.org.uk - 7228019.jpg", 1280, '2022 年'),
+ 'globe_old': ('The Globe Theatre from the Long Antwerp View of London.jpg', 1280, '十七世纪版画'),
+ 'globe_plaque': ('Plaque marking the Location of the Globe Theatre (01).jpg', 1280, '2021 年'),
+ 'newplace_now': ('Knot Garden in New Place - geograph.org.uk - 7753629.jpg', 1280, '2024 年'),
 }
 # 对齐：老照片按宽 960 量的两个地标，新照片上同样的两个地标（(x,y) 和量的时候的图宽）；crop 是新照片先裁的一块
 A = {
@@ -65,11 +76,13 @@ EDGE = {'island': (32,36,40,36), 'bray': (12,20,8,8), 'sorrento': (2,215,2,2), '
 # 共享资源页面上写的是上传账号，不是作者，按图上的字和说明改过来
 AUTHOR = {'tower_old': 'William Lawrence 照相馆', 'mailboat_old': 'Robert French', 'pigeon_old': 'A. Duncan 画，Clayton 刻',
           'westland_old': 'Keogh Brothers 照相馆', 'ocstatue_old': 'William Lawrence 照相馆', 'gpo_old': 'William Lawrence 照相馆', 'pillar_top': '作者不详，爱尔兰国家图书馆藏',
-          'ocbridge_old': '作者不详，美国国会图书馆藏', 'college_old': '作者不详，美国国会图书馆藏', 'brownthomas_old': '《都柏林的工商业》插图，W. Miller 画', 'eccles_door': 'Pointillist'}
+          'ocbridge_old': '作者不详，美国国会图书馆藏', 'college_old': '作者不详，美国国会图书馆藏', 'brownthomas_old': '《都柏林的工商业》插图，W. Miller 画', 'eccles_door': 'Pointillist',
+          'nli_old': '瑞典《北欧百科全书》插图', 'kildare_old': 'J. J. Clarke', 'cottage_old': '作者不详，美国国会图书馆藏', 'globe_old': '可能是 C. J. Visscher'}
 # 竖着的照片在卡片里会被裁掉上下，这里定露出哪一段（CSS 的 object-position）
-# 彩色印片扫描时带进来的白边：(左, 上, 右, 下)，按下载的那一版量的
-CROP = {'ocbridge_old': (28, 28, 1244, 918), 'college_old': (36, 34, 1246, 930)}
-POS = {'ocstatue_old': '50% 21%', 'octower_now': '50% 42%', 'eccles_door': '50% 16%'}
+# 扫描时带进来的白边、底片黑边：(左, 上, 右, 下)，按下载的那一版量的
+CROP = {'ocbridge_old': (28, 28, 1244, 918), 'college_old': (36, 34, 1246, 930),
+        'cottage_old': (30, 30, 1254, 928), 'kildare_old': (0, 12, 1240, 940)}
+POS = {'ocstatue_old': '50% 21%', 'octower_now': '50% 42%', 'eccles_door': '50% 16%', 'globe_old': '50% 0%'}
 def curl(*a): return subprocess.run(['curl','-sfL','-A',UA,'--max-time','45','--retry','3','--retry-delay','4',*a], capture_output=True)
 def meta():
     T = [v[0] for v in F.values()]; res = {}
@@ -123,7 +136,7 @@ def main():
         e = M[t]['extmetadata']; g = lambda x: clean(e.get(x,{}).get('value',''))
         P[k] = dict(src='photos/%s.jpg' % k, w=size[k][0], h=size[k][1], date=date, author=AUTHOR.get(k) or g('Artist').replace('User: (WT-shared) ','').replace(' at wts wikivoyage','')[:90] or '作者不详',
                     licence=g('LicenseShortName'), licence_url=e.get('LicenseUrl',{}).get('value',''), page=M[t]['descriptionurl'],
-                    changed='裁切、缩放' + {'island_old':'，转成黑白','sorrento_now':'，提亮'}.get(k,'') if k in done else '裁掉白边、缩小' if k in CROP else '缩小', **({'pos': POS[k]} if k in POS else {}))
+                    changed='裁切、缩放' + {'island_old':'，转成黑白','sorrento_now':'，提亮'}.get(k,'') if k in done else '裁边、缩小' if k in CROP else '缩小', **({'pos': POS[k]} if k in POS else {}))
     open(R+'/app/data/photos.js','w').write('// 由 scripts/build_photos.py 生成，别手改\nexport default '+json.dumps(P, ensure_ascii=False, indent=1)+'\n')
     print(len(P), '张', sum(os.path.getsize(OUT+k+'.jpg') for k in F)//1024, 'KB')
     for k, v in P.items(): print(k, v['w'], v['h'], '|', v['author'], '|', v['licence'])

@@ -992,6 +992,7 @@ export default {
     book: '斯蒂芬跟着穆利根，从柜台后面走出来，经过正在签名的法雷尔。',
     then: '半圆形的大厅，头顶是半个穹顶。进出都要过转门，来的人要在登记簿上签名。',
     now: '还是这座图书馆最主要的阅览室，书架和那座钟都是原来的。',
+    photos: { more: ['nli_dome'] },
   },
   lib_stairs: {
     same: 'national_library', ep: 9, kind: 'present', zh: '楼梯和大厅', en: 'Staircase and entrance hall, National Library', lat: 53.341, lon: -6.25457, sure: 'approx',
@@ -1000,6 +1001,7 @@ export default {
     then: '石头楼梯，分成两股弯着上去，扶手是绿色大理石。书里说是“摩尔式大厅”，其实是古典式的。',
     now: '基本是原样。地上的马赛克拼着猫头鹰和一个拉丁词 Sapientia，智慧。',
     note: '大厅和楼梯在同一处，点放在正门里面，可能差十来米。',
+    photos: { more: ['nli_stairs'] }, photoNote: '从大厅往上拍的，正面这一段是直的。',
   },
   lib_portico: {
     same: 'national_library', ep: 9, kind: 'present', zh: '图书馆门廊', en: 'Portico, National Library', lat: 53.340942, lon: -6.254606, sure: 'exact',
@@ -1007,6 +1009,7 @@ export default {
     book: '布卢姆从斯蒂芬和穆利根中间走过去的地方。',
     then: '半圆形的柱廊，朝南，正对着博物馆那座一模一样的柱廊。',
     now: '还是图书馆的正门。站在台阶上往对面看，就是上一章布卢姆躲进去的博物馆。',
+    photos: { side: ['nli_old', 'nli_portico'] }, photoNote: '两张角度不同：老的一张从街上拍，新的一张在院子里拍。圆楼底下那圈柱子就是门廊。',
   },
   lib_gate: {
     same: 'national_library', ep: 9, kind: 'present', zh: '图书馆大门', en: 'Library gate, Kildare Street', lat: 53.341019, lon: -6.255031, sure: 'approx',
@@ -1015,6 +1018,7 @@ export default {
     then: '铁栏杆上的一道门，上头有 Library 的字样，顶上一排尖刺。',
     now: '铁门和字都还在。',
     note: '按栏杆上离图书馆最近的那道门定的。',
+    photos: { more: ['nli_old', 'kildare_old'] }, photoNote: '第一张里的圆楼就是图书馆，前面临街的是栏杆和门。第二张是同一条街，图书馆不在画面里。',
   },
   museum9: {
     same: 'museum', ep: 9, kind: 'thought', zh: '博物馆圆厅',
@@ -1126,6 +1130,7 @@ export default {
     book: '斯蒂芬想象的那场《哈姆雷特》就在这里演，莎士比亚自己扮鬼魂。',
     then: '1599 年建成，1613 年演戏时放炮，引着了屋顶，烧光后又重建。',
     now: '这里只有地上的标记和一块牌子。今天能进去看戏的莎士比亚环球剧院是仿建的，在两百多米外的河边。',
+    photos: { side: ['globe_old', 'globe_plaque'] }, photoNote: '版画出自哪张图，说法不一，样子不一定准。屋顶上升着旗，正是书里那句。牌子上刻的是 1598 年，比一般说的早一年。',
   },
   bear_garden: {
     ep: 9, kind: 'thought', zh: '斗熊场', en: 'Bear Gardens, Bankside', lat: 51.50753, lon: -0.09594, sure: 'disputed',
@@ -1171,6 +1176,7 @@ export default {
     book: '莎士比亚在家乡的大宅。斯蒂芬想象，莎士比亚的妻子在这里变老，怕死，没有人原谅她。莎士比亚自己最后也回到这里来死。',
     then: '1597 年买下的，城里数一数二的大房子。1702 年拆了重盖，1759 年新的一座也拆了。',
     now: '只剩地基和花园，可以买票进去。',
+    photos: { more: ['newplace_now'] }, photoNote: '这个花园是 1919–1920 年仿都铎时代的样子造的，不是莎士比亚当年的花园。',
   },
   shottery: {
     ep: 9, kind: 'thought', zh: '安·海瑟薇的农舍', en: 'Anne Hathaway’s Cottage, Shottery', lat: 52.19067, lon: -1.73156, sure: 'exact',
@@ -1178,6 +1184,7 @@ export default {
     book: '安的娘家。斯蒂芬说，十八岁的莎士比亚半夜从这里走回家，抬头看见一颗新星。',
     then: '海瑟薇家的农舍，最老的一部分是十五世纪盖的。',
     now: '博物馆，茅草屋顶，在镇子西边一公里多。',
+    photos: { side: ['cottage_old', 'cottage_now'] }, photoNote: '同一座房子，两张角度不同。',
   },
   arden: {
     ep: 9, kind: 'thought', zh: '阿登森林', en: 'Forest of Arden, Wilmcote', lat: 52.2219, lon: -1.76147, sure: 'approx',
