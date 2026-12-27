@@ -287,7 +287,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   #sceneNow{height:44px;padding:0 4px;font-size:15px}
   #sceneNow b{margin-right:6px}
   #sheetBtn{display:block;grid-column:2;min-height:36px;padding-inline:14px}
-  article{--in:12px;padding:16px 20px calc(60vh + env(safe-area-inset-bottom));font-size:calc(17px*var(--z))}
+  article{--in:12px;padding:16px 20px calc(22vh + env(safe-area-inset-bottom));font-size:calc(17px*var(--z))}
   .more summary{min-height:46px}
   .layers{left:10px;top:10px}
   #locate{left:auto;right:12px;bottom:calc(var(--sheet) + 14px);width:46px;height:46px;border-radius:50%;transition:bottom var(--slide)}
@@ -327,6 +327,6 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   .card .pics .mini{height:84px}.card .pics .mini img{height:256px}
   .card .pics .two img{aspect-ratio:auto}.card .pics .thumbs button{aspect-ratio:auto;height:60px}.card .pics .thumbs img{height:60px}
   .cbody{padding:8px 14px 12px}.marks{padding:6px 14px}.marks button{min-height:34px}
-  article{padding:14px 20px 60vh}
+  article{padding:14px 20px 22vh}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
