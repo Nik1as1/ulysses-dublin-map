@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="尤利西斯">
+<title>尤利西斯 · 都柏林</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#1/0" aria-label="尤利西斯 · 都柏林，回到开头"><img src="icon.svg" alt=""><span>尤利西斯 · 都柏林</span></a>
+  <button type="button" id="tocBtn" class="btn"><span id="tocNow">目录</span><svg viewBox="0 0 20 20"><path d="M6 8l4 4 4-4"/></svg></button>
+  <nav id="chapters" aria-label="十八章"></nav>
+  <button type="button" id="sizeBtn" class="btn" aria-label="字号" title="字号" popovertarget="sizeBox">Aa</button>
+  <button type="button" id="checkBtn" class="btn">地点和打卡 <b id="checkNum">0</b></button>
+</header>
+
+<main class="stage" data-sheet="mid">
+  <section class="read" aria-label="伴读">
+    <div class="grip" id="grip">
+      <i></i>
+      <div class="scenebar" id="scenebar" hidden>
+        <button type="button" id="prevScene" class="ico" aria-label="上一个场景"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button>
+        <button type="button" id="sceneNow" aria-haspopup="true" popovertarget="sceneList"></button>
+        <button type="button" id="nextScene" class="ico" aria-label="下一个场景"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button>
+      </div>
+      <button type="button" id="sheetBtn" class="btn tint">只看书</button>
+    </div>
+    <div id="sceneList" class="pop" popover></div>
+    <div class="scroll" id="scroll" tabindex="0"><article id="text"><p>正在打开……一直停在这里的话，刷新一次。</p></article></div>
+  </section>
+
+  <section class="mapwrap" aria-label="地图">
+    <div id="map"></div>
+    <div class="layers" role="group" aria-label="地图图层">
+      <div class="seg">
+        <button type="button" id="layNew" aria-pressed="true">现代地图</button>
+        <button type="button" id="layOld" aria-pressed="false">老地图 <small>1906–09</small></button>
+      </div>
+      <label class="fade"><span>老地图浓淡</span><input id="fade" type="range" min="0" max="100" value="0"></label>
+    </div>
+    <div class="legend" id="legend"></div>
+    <button type="button" id="locate" data-mode="off" title="我在哪" aria-label="我在哪" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M17 3L3 9l6 2 2 6z"/></svg></button>
+    <button type="button" id="resume" class="btn solid" hidden>回到<span>正在读的地方</span></button>
+    <button type="button" id="edge" class="edge" hidden><i><svg viewBox="0 0 20 20"><path d="M4 10h11M10 5l5 5-5 5"/></svg></i><span></span></button>
+    <div id="mapMsg" class="mapmsg" role="status" hidden></div>
+    <aside class="card" id="card" aria-label="地点卡片" tabindex="-1" hidden></aside>
+  </section>
+</main>
+
+<div id="note" class="pop note" popover></div>
+<div id="sizeBox" class="pop" role="group" aria-label="字号" popover><div class="seg" id="sizes"></div></div>
+<dialog id="toc" class="panel" aria-label="十八章目录"></dialog>
+<dialog id="check" class="panel" aria-label="地点和打卡"></dialog>
+<dialog id="big" class="big" aria-label="放大看照片"></dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
