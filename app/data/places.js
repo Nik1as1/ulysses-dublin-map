@@ -280,7 +280,7 @@ export default {
     ep: 3, kind: 'thought', zh: '霍奇斯·菲吉斯书店', en: 'Hodges Figgis, Grafton Street', lat: 53.34316, lon: -6.25976, sure: 'approx',
     line: '3.426', quote: 'The virgin at Hodges Figgis’ window on Monday looking in for one of the alphabet books you were going to write.',
     book: '星期一，他在书店橱窗前多看了一个女孩一眼。',
-    now: '书店还在，搬到了旁边的道森街。', note: '1904 年在格拉夫顿街，门牌没有核实。',
+    now: '书店还在，搬到了旁边的道森街。', note: '1904 年在格拉夫顿街 104 号，点只是大致位置。',
   },
   leeson_park: {
     ep: 3, kind: 'thought', zh: '利森公园街', en: 'Leeson Park', lat: 53.3284, lon: -6.25178, sure: 'exact',
@@ -370,7 +370,7 @@ export default {
   },
   kish4: {
     same: 'kish', ep: 4, line: '4.434', quote: 'that day round the Kish',
-    book: '布卢姆带米莉坐游船绕灯船一圈，浪大，她一点不怕。三个钟头以后，斯蒂芬会在海滩上想起它：我总不会一路走到基什灯船去吧。',
+    book: '布卢姆想起以前带米莉坐游船绕灯船一圈，浪大，她一点不怕。这天上午十一点多，斯蒂芬也会在海滩上想起这艘灯船：我总不会一路走到基什灯船去吧。',
   },
 
   // ───────── 第五章
@@ -398,7 +398,7 @@ export default {
     ep: 5, kind: 'present', zh: '茶叶公司的橱窗', en: 'Belfast and Oriental Tea Company, Westland Row', lat: 53.34386, lon: -6.24977, sure: 'approx',
     line: '5.17', quote: 'he halted before the window of the Belfast and Oriental Tea Company',
     book: '他一边读茶叶的牌子，一边把藏在帽子里的卡片转到口袋。',
-    note: '在街的北段、邮局斜对面。门牌没有单独核实过，点是按街上的先后放的。',
+    note: '在街的北段 6 号，格罗夫纳饭店隔壁，邮局斜对面。点是按街上的先后放的。',
   },
   ceylon: {
     ep: 5, kind: 'thought', zh: '锡兰', en: 'Ceylon, now Sri Lanka', lat: 7.3, lon: 80.7, sure: 'symbolic',
@@ -888,7 +888,7 @@ export default {
     ep: 8, kind: 'present', zh: '耶茨光学仪器店', en: 'Yeates & Son, 2 Grafton Street', lat: 53.34307, lon: -6.2593, sure: 'exact',
     line: '8.551', quote: 'stood before the window of Yeates and Son, pricing the fieldglasses',
     book: '布卢姆看望远镜的价钱，又转过身伸直胳膊，用小指尖遮住太阳。',
-    now: '现在是一家首饰店。',
+    now: '楼还在，楼下现在是一家星巴克和一家首饰店。',
   },
   tolka: {
     ep: 8, kind: 'thought', zh: '托尔卡河边', en: 'River Tolka, Fairview', lat: 53.36079, lon: -6.23882, sure: 'approx',

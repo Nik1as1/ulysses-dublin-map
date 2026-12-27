@@ -39,9 +39,9 @@ It opens `http://127.0.0.1:1904` in your browser.
 
 ## Status
 
-Episodes 1–9 are readable: 116 scenes, 417 passages, 1,214 notes, 183 places, 43 photos. Episodes 10–18 have only a time, a place and a one-line summary.
+Episodes 1–9 are readable: 116 scenes, 417 passages, 1,192 notes, 183 places, 43 photos. Episodes 10–18 have only a time, a place and a one-line summary.
 
-The commentary was written by Claude and checked line by line against the English by other Claude instances. No Joyce scholar has reviewed it. Background facts for episodes 2–8 are still being checked. Sources and open questions are in [`research/`](research/) (in Chinese). It has not been tested on a real iPhone yet.
+The commentary was written by Claude and checked line by line against the English by other Claude instances. No Joyce scholar has reviewed it. Background facts were checked on the web too; what could not be confirmed is listed. Sources and open questions for episodes 2–9 are in [`research/`](research/) (in Chinese). It has not been tested on a real iPhone yet.
 
 **Corrections are the most useful contribution.** If a pin is off or a fact is wrong, please [open an issue](https://github.com/Nik1as1/ulysses-dublin-map/issues), in English or Chinese.
 
