@@ -26,7 +26,9 @@ for n, e in E.items():
             elif x[2] not in strip(t[x[1]]['t']): say(f"{s['id']}/{x[0]} 原文第 {x[1]} 段里没有 “{x[2]}”")
             elif x[2] not in t[x[1]]['t'].replace('&amp;', '&'): print(f"提示：第 {n} 章 {s['id']}/{x[0]} 的原词跨了斜体，英文里不会标出来")
         for x in s['beats']:
-            if x.get('fit', 1) > lines(n): say(f"{s['id']} 要框住第 {x['fit']} 条线，这一章只有 {lines(n)} 条")
+            if isinstance(x.get('fit'), str):
+                if not any(r['ep'] == int(n) and r.get('id') == x['fit'] for r in D['R']): say(f"{s['id']} 要框住的线 {x['fit']} 不存在")
+            elif x.get('fit', 1) > lines(n): say(f"{s['id']} 要框住第 {x['fit']} 条线，这一章只有 {lines(n)} 条")
             beats += 1; at = [x['at'], x.get('body') or s['body'], *re.findall(r'\[(\w+)\|', x['t'])]; seen |= {at[0], *at[2:]}
             for g in at:
                 if g not in P: say(f"{s['id']} 地点不存在 {g}")

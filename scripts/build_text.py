@@ -12,11 +12,12 @@ chap = {int(ch[i]): ch[i+1] for i in range(1, len(ch), 2)}
 W = lambda s: re.findall(r"[a-z0-9]+", s.lower().replace('’','').replace("'",''))
 VERSE = {1: [105, 110, 112, 130, 169, 170, 171, 216, 217, 288, 290, 292, 364], 2: [34, 42, 53, 135, 157, 175], 3: [2, 54, 60, 76],
          4: [86, 136, 143, 145, 170], 5: [8, 44, 51, 73, 84], 6: [75, 169, 338], 7: [28, 218, 241, 270, 293, 373], 8: [6, 15, 17, 25, 57, 147, 325, 330],
-         9: [10, 13, 37, 44, 53, 67, 110, 120, 274, 276, 344, 435, 445, 457, 462, 481]} # 要保留换行的诗和歌
-TEI = {1: 'u01_telemachus', 2: 'u02_nestor', 3: 'u03_proteus', 4: 'u04_calypso', 5: 'u05_lotus-eaters', 6: 'u06_hades', 7: 'u07_aeolus', 8: 'u08_lestrygonians', 9: 'u09_scylla'}
+         9: [10, 13, 37, 44, 53, 67, 110, 120, 274, 276, 344, 435, 445, 457, 462, 481],
+         10: [526]} # 要保留换行的诗和歌
+TEI = {1: 'u01_telemachus', 2: 'u02_nestor', 3: 'u03_proteus', 4: 'u04_calypso', 5: 'u05_lotus-eaters', 6: 'u06_hades', 7: 'u07_aeolus', 8: 'u08_lestrygonians', 9: 'u09_scylla', 10: 'u10_wandering_rocks', 11: 'u11_sirens'}
 PIC = '[music: Gloria in excelsis Deo]' # 第九章那一行五线谱，古登堡文本里只写着 [Illustration]
 def build(n):
-    raw = [p for p in re.split(r'\n\s*\n', chap[n]) if p.strip() and not re.fullmatch(r'\s*— I+ —\s*', p)]
+    raw = [p for p in re.split(r'\n\s*\n', chap[n]) if p.strip() and not re.fullmatch(r'\s*(— I+ —|\*\s+\*\s+\*)\s*', p)] # 第十章片段之间的三个星号不算一段
     raw = [p.replace('[Illustration]', PIC) for p in raw]
     paras = [' '.join(p.split()) for p in raw]
     x = open(f'{R}/source/tei/{TEI[n]}.xml', encoding='utf-8').read()

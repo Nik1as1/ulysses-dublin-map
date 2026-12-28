@@ -77,11 +77,12 @@ function layers() {
   for (const id of ['me', 'route', 'sight']) map.addSource(id, { type: 'geojson', data: EMPTY })
   map.addLayer({ id: 'me', type: 'fill', source: 'me', paint: { 'fill-color': '#e24d0b', 'fill-opacity': .13 } })
   const line = { type: 'line', layout: { 'line-cap': 'round', 'line-join': 'round' } }
-  map.addLayer({ ...line, id: 'route-bg', source: 'route', paint: { 'line-color': '#fff', 'line-width': 8, 'line-opacity': .85 } })
-  map.addLayer({ ...line, id: 'route-sure', source: 'route', filter: ['==', ['get', 'sure'], true], paint: { 'line-color': BLUE, 'line-width': 4 } })
-  map.addLayer({ ...line, id: 'route-guess', source: 'route', filter: ['==', ['get', 'sure'], false], paint: { 'line-color': BLUE, 'line-width': 4, 'line-dasharray': [1.4, 2] } })
+  const on = (a, b) => ['case', ['get', 'on'], a, b] // 第十章十几条线：只有正在讲的这一条画实，别的淡下去
+  map.addLayer({ ...line, id: 'route-bg', source: 'route', paint: { 'line-color': '#fff', 'line-width': 8, 'line-opacity': on(.85, 0) } })
+  map.addLayer({ ...line, id: 'route-sure', source: 'route', filter: ['==', ['get', 'sure'], true], paint: { 'line-color': BLUE, 'line-width': on(4, 3), 'line-opacity': on(1, .25) } })
+  map.addLayer({ ...line, id: 'route-guess', source: 'route', filter: ['==', ['get', 'sure'], false], paint: { 'line-color': BLUE, 'line-width': on(4, 3), 'line-opacity': on(1, .25), 'line-dasharray': [1.4, 2] } })
   map.addImage('dir', arrow(), { pixelRatio: 2 })
-  map.addLayer({ id: 'route-dir', type: 'symbol', source: 'route', layout: { 'symbol-placement': 'line', 'symbol-spacing': 64, 'icon-image': 'dir', 'icon-allow-overlap': true, 'icon-ignore-placement': true } })
+  map.addLayer({ id: 'route-dir', type: 'symbol', source: 'route', filter: ['get', 'on'], layout: { 'symbol-placement': 'line', 'symbol-spacing': 64, 'icon-image': 'dir', 'icon-allow-overlap': true, 'icon-ignore-placement': true } })
   map.addLayer({ ...line, id: 'sight', source: 'sight', paint: { 'line-color': BLUE, 'line-width': 1.6, 'line-dasharray': [1, 3] } })
 }
 // 路线上的方向箭头，自己画，不用另外下载图标
@@ -112,12 +113,13 @@ export function drawChapter() {
   const { ch, beats } = S, R = routes.filter(r => r.ep === ch.n), kinds = new Set(Object.values(PL).filter(p => p.ep === ch.n).map(p => p.kind))
   $('legend').innerHTML = beats.length
     ? Object.entries(KIND).filter(([k]) => kinds.has(k)).map(([k, t]) => `<div><i class="${k}"></i>${t}</div>`).join('') // 这一章没有的就不列
-      + R.map(r => `<div><i class="ln${r.sure ? '' : ' dash'}"></i>${r.label || '走过的路'}</div>`).join('')
+      + (ch.mosaic ? '<div><i class="ln"></i>这一段走的路</div><div><i class="ln dash"></i>估的</div><div><i class="ln dim"></i>别人的路</div>'
+        : R.map(r => `<div><i class="ln${r.sure ? '' : ' dash'}"></i>${r.label || '走过的路'}</div>`).join(''))
       + '<div data-l="want"><i class="w"></i>想去</div><div data-l="been"><i class="b"></i>去过</div>'
     : '<div><i></i>本章主要地点</div>'
   if (!ready) return showMarks()
   for (const k in markers) { markers[k].m.remove(); delete markers[k] }
-  map.getSource('route').setData({ ...EMPTY, features: R.map(r => ({ type: 'Feature', properties: { sure: r.sure }, geometry: { type: 'LineString', coordinates: r.pts.map(([a, b]) => [b, a]) } })) })
+  shown = null; roads()
   sight()
   const L = beats.length ? Object.entries(PL).filter(([, p]) => p.ep === ch.n) : [['', { zh: ch.pin || ch.place, kind: 'present', lat: ch.lat, lon: ch.lon }]]
   for (const [id, p] of L) {
@@ -128,6 +130,15 @@ export function drawChapter() {
     markers[id] = { el, p, m: new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(ll(p)).addTo(map) }
   }
   showMarks(); paint()
+}
+// 路线。第十章每条线标了属于哪几个片段（s），换到下一个片段就换一条线画实
+let shown = null
+function roads() {
+  const now = S.ch.mosaic ? S.beats[S.cur]?.scene ?? -1 : 0
+  if (!ready || shown === now) return
+  shown = now
+  const on = r => !r.s || r.s.includes(now + 1)
+  map.getSource('route').setData({ ...EMPTY, features: routes.filter(r => r.ep === S.ch.n).sort((a, b) => on(a) - on(b)).map(r => ({ type: 'Feature', properties: { sure: r.sure, on: on(r) }, geometry: { type: 'LineString', coordinates: r.pts.map(([a, b]) => [b, a]) } })) })
 }
 function showMarks() {
   $('checkNum').textContent = count()
@@ -142,7 +153,9 @@ function showMarks() {
 on('marks', showMarks)
 export function paint() {
   const now = S.open || S.beats[S.cur]?.at
-  for (const [k, m] of Object.entries(markers)) m.el.classList.toggle('on', k === now)
+  const here = S.ch.mosaic && S.cur >= 0 && new Set(S.beats.filter(b => b.scene === S.beats[S.cur].scene).flatMap(b => [b.at, b.body, ...b.ids])) // 一百个点：这个片段没提到的淡下去
+  for (const [k, m] of Object.entries(markers)) { m.el.classList.toggle('on', k === now); m.el.classList.toggle('dim', !!here && k !== now && !here.has(k)) }
+  roads()
   labels(); placeEdge()
 }
 // 名字互相压住时，留下更要紧的：正亮着的，这一段提到的，人真到过的。右边放不下就放左边
@@ -153,7 +166,7 @@ export function labels() {
   const hit = r => q => r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top
   const all = Object.entries(markers).map(([id, { el, p }]) => ({
     el, lb: el.lastElementChild, dot: el.querySelector('.dot').getBoundingClientRect(),
-    rank: (el.classList.contains('on') ? 0 : talk.has(id) ? 10 : 20) + w[p.kind],
+    rank: (el.classList.contains('on') ? 0 : talk.has(id) ? 10 : el.classList.contains('dim') ? 30 : 20) + w[p.kind],
   })).sort((x, y) => x.rank - y.rank)
   for (const x of all) {
     const dots = all.filter(y => y !== x).map(y => y.dot)
@@ -162,7 +175,7 @@ export function labels() {
       const r = x.lb.getBoundingClientRect()
       return r.right <= box.right && r.left >= box.left && !kept.some(hit(r)) && !(strict && dots.some(hit(r))) && r
     }
-    const r = side(false, true) || side(true, true) || (x.rank < 20 && (side(false) || side(true)))
+    const r = x.rank < 30 && (side(false, true) || side(true, true) || (x.rank < 20 && (side(false) || side(true)))) // 淡下去的点不写名字
     if (r) kept.push(r)
     else x.el.classList.toggle('lf', x.dot.right + x.lb.offsetWidth > box.right && x.dot.left - x.lb.offsetWidth > box.left)
     x.lb.classList.toggle('off', !r && x.rank > 9)
@@ -212,14 +225,15 @@ function sight(a, b) { map.getSource('sight').setData(a && b ? { ...EMPTY, featu
 export function follow(force) {
   if (!ready || !S.beats.length || S.cur < 0) return
   const b = S.beats[S.cur], p = PL[b.at], body = PL[b.body]
-  sight(...(p.kind === 'seen' ? [body, p] : []))
+  const two = p.kind === 'seen' || b.cut // cut：插进来的“同一时刻，别处”，两个地方都要看见
+  sight(...(two ? [body, p] : []))
   if ((!S.following && !force) || S.stick) return placeEdge()
   if (phone.matches && sheet() === 'full' && !S.open) return // 正文全屏时地图看不见，放下来再动
-  const see = p.kind === 'thought' ? [body] : p.kind === 'seen' ? [body, p] : [p]
+  const see = p.kind === 'thought' ? [body] : two ? [body, p] : [p]
   const road = b.fit || (S.ch.old && p.kind !== 'seen') // 第三章每一步都在同一段路上，镜头框住整条路
-  // fit: true 框住这一章的第一条线，fit: 3 框住第三条；正说到的点就在附近的话，一起框进来
-  const line = road && routes.filter(r => r.ep === S.ch.n)[b.fit > 1 ? b.fit - 1 : 0].pts
-  const pts = !line ? see.map(x => [x.lat, x.lon]) : b.fit && km(p, { lat: line[0][0], lon: line[0][1] }) < 5 ? [...line, [p.lat, p.lon]] : line, max = p.kind === 'seen' ? 15.4 : S.ch.zoom || 15.8
+  // fit: true 框住这一章的第一条线，fit: 3 框住第三条，fit: 'viceroy' 框住叫这个名字的；正说到的点就在附近的话，一起框进来
+  const mine = routes.filter(r => r.ep === S.ch.n), line = road && (mine.find(r => r.id === b.fit) || mine[b.fit > 1 ? b.fit - 1 : 0]).pts
+  const pts = !line ? see.map(x => [x.lat, x.lon]) : b.fit && km(p, { lat: line[0][0], lon: line[0][1] }) < 5 ? [...line, [p.lat, p.lon]] : line, max = two ? 15.4 : S.ch.zoom || 15.8
   const z = camera(pts, max)?.zoom ?? max, d = map.getZoom() - z
   if (!force && !b.fit && see.every(inView) && d > -1.3 && d < 1.6) return placeEdge()
   moveTo(pts, max)
