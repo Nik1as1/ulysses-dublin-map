@@ -20,7 +20,7 @@ Nothing to install. Works on desktop and phone.
 
 *Ulysses* happens on real streets. It gets much easier once you know where everyone is, and whether a line is spoken or only thought. This page keeps both in view.
 
-**The interface, commentary and notes are in Chinese.** The English text of episodes 1–10 is included, with line numbers.
+**The interface, commentary and notes are in Chinese.** The English text of episodes 1–11 is included, with line numbers.
 
 ## Run your own copy
 
@@ -43,9 +43,9 @@ It opens `http://127.0.0.1:1904` in your browser.
 
 ## Status
 
-Episodes 1–10 are readable: 135 scenes, 551 passages, 1,398 notes, 285 places, 53 photos. Episodes 11–18 have only a time, a place and a one-line summary.
+Episodes 1–11 are readable: 147 scenes, 638 passages, 1,572 notes, 320 places, 53 photos. Episodes 12–18 have only a time, a place and a one-line summary.
 
-The commentary was written by Claude and checked line by line against the English by other Claude instances. No Joyce scholar has reviewed it. Background facts were checked on the web too; what could not be confirmed is listed. Sources and open questions for episodes 2–10 are in [`research/`](research/) (in Chinese). It has not been tested on a real iPhone yet.
+The commentary was written by Claude and checked line by line against the English by other Claude instances. No Joyce scholar has reviewed it. Background facts were checked on the web too; what could not be confirmed is listed. Sources and open questions for episodes 2–11 are in [`research/`](research/) (in Chinese). It has not been tested on a real iPhone yet.
 
 **Corrections are the most useful contribution.** If a pin is off or a fact is wrong, please [open an issue](https://github.com/Nik1as1/ulysses-dublin-map/issues), in English or Chinese.
 
