@@ -230,7 +230,7 @@ export function follow(force) {
   if ((!S.following && !force) || S.stick) return placeEdge()
   if (phone.matches && sheet() === 'full' && !S.open) return // 正文全屏时地图看不见，放下来再动
   const see = p.kind === 'thought' ? [body] : two ? [body, p] : [p]
-  const road = b.fit || (S.ch.old && p.kind !== 'seen') // 第三章每一步都在同一段路上，镜头框住整条路
+  const road = b.fit || (S.ch.old && !S.ch.mosaic && p.kind !== 'seen') // 第三章每一步都在同一段路上，镜头框住整条路
   // fit: true 框住这一章的第一条线，fit: 3 框住第三条，fit: 'viceroy' 框住叫这个名字的；正说到的点就在附近的话，一起框进来
   const mine = routes.filter(r => r.ep === S.ch.n), line = road && (mine.find(r => r.id === b.fit) || mine[b.fit > 1 ? b.fit - 1 : 0]).pts
   const pts = !line ? see.map(x => [x.lat, x.lon]) : b.fit && km(p, { lat: line[0][0], lon: line[0][1] }) < 5 ? [...line, [p.lat, p.lon]] : line, max = two ? 15.4 : S.ch.zoom || 15.8

@@ -274,7 +274,7 @@ export default {
         ['bore', 464, 'Bore this. Bored Bloom tambourined gently', '真没意思。没意思的布卢姆轻轻敲着', '他敲的是帕特拿来的垫板，在想下一句。'],
         ['barton', 467, 'driver Barton James of number one Harmony avenue, Donnybrook', '车夫巴顿·詹姆斯，多尼布鲁克，和睦大道一号', '忽然像报纸和账本一样，把车号、地址、裁缝、帽店全写清楚。'],
         ['eh', 467, 'Eh? This is the jingle that joggled and jingled.', '嗯？这就是一路叮叮当当的那一辆', '衣服和帽子写了一大串，只有名字没写。'],
-        ['bright11', 467, 'By Dlugacz’ porkshop bright tubes of Agendath', '经过德鲁加茨肉铺，亮晶晶的香肠，“移民垦殖”', '早上布卢姆在这里买过腰子，顺手拿了一张去巴勒斯坦种地的广告单，Agendath 就是单子上的字。'],
+        ['bright11', 467, 'By Dlugacz’ porkshop bright tubes of Agendath', '经过德鲁加茨肉铺，亮晶晶的香肠，“移民垦殖”', '早上布卢姆在这里买过腰子，顺手拿了一张种植园公司的广告单：你出钱，公司在巴勒斯坦替你种一块地。Agendath 就是单子上的字。'],
         ['clifford', 472, 'Miss Martha Clifford c/o P. O. Dolphin’s Barn Lane Dublin.', '都柏林海豚仓巷邮局转交，玛莎·克利福德小姐', '她是谁，书里到最后也没有说清楚。'],
         ['hathcharms', 474, 'Music hath charms. Shakespeare said.', '音乐自有魔力，莎士比亚说的', '其实出自剧作家康格里夫，1697 年。他记错了。'],
         ['rosery11', 475, 'In Gerard’s rosery of Fetter lane he walks, greyedauburn.', '在费特巷杰勒德的玫瑰园里，他走着，褐发花白', '这是第九章斯蒂芬想莎士比亚的话。布卢姆没有听过，也没有读过，它自己飘了过来。'],
