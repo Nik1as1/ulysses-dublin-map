@@ -35,7 +35,7 @@ export function render() {
     e.scenes.forEach((s, si) => {
       const T = paras(s)
       h += `<section class="scene" data-s="${si}"><h2><span>${si + 1}</span>${s.title}</h2>`
-      for (const b of s.beats) { h += `<p class="beat${b.cut ? ' cut' : b.mock ? ' cut mock' : ''}" data-b="${beats.length}">${b.cut ? '<small>同一时刻，别处</small>' : b.mock ? `<small>换了腔调：${b.mock}</small>` : ''}${rich(b.t, si)}</p>`; beats.push({ ...b, ids: [...b.t.matchAll(/\[(\w+)\|/g)].map(m => m[1]), body: b.body || s.body, scene: si }) }
+      for (const b of s.beats) { h += `<p class="beat${b.cut ? ' cut' : b.mock ? ' cut mock' : ''}" data-b="${beats.length}">${b.cut ? '<small>同一时刻，别处</small>' : b.mock ? `<small>换了腔调：${b.mock}</small>` : b.tone ? `<small class="tone">腔调：${b.tone}</small>` : ''}${rich(b.t, si)}</p>`; beats.push({ ...b, ids: [...b.t.matchAll(/\[(\w+)\|/g)].map(m => m[1]), body: b.body || s.body, scene: si }) }
       h += `<div class="more"><p class="look"><b>留意</b>${s.look}</p>
         <details><summary>注释 <span>${s.notes.length} 条</span></summary><dl class="notes">${s.notes.map(n => `<dt>${n[3]}<i lang="en">${esc(n[2])}</i></dt><dd>${n[4]}</dd>`).join('')}</dl></details>
         <details data-en="${si}"><summary>英文原文 <span>第 ${T.find(x => x.a).a}–${T.findLast(x => x.b).b} 行</span></summary><div class="en" lang="en"></div></details></div></section>`
