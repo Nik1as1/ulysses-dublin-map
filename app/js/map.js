@@ -113,7 +113,7 @@ export function drawChapter() {
   const { ch, beats } = S, R = routes.filter(r => r.ep === ch.n), kinds = new Set(Object.values(PL).filter(p => p.ep === ch.n).map(p => p.kind))
   $('legend').innerHTML = beats.length
     ? Object.entries(KIND).filter(([k]) => kinds.has(k)).map(([k, t]) => `<div><i class="${k}"></i>${t}</div>`).join('') // 这一章没有的就不列
-      + (ch.mosaic ? '<div><i class="ln"></i>这一段走的路</div><div><i class="ln dash"></i>估的</div><div><i class="ln dim"></i>别人的路</div>'
+      + (ch.mosaic ? (R.length ? '<div><i class="ln"></i>这一段走的路</div>' + (R.some(r => !r.sure) ? '<div><i class="ln dash"></i>估的</div>' : '') + '<div><i class="ln dim"></i>其他段落的路</div>' : '')
         : R.map(r => `<div><i class="ln${r.sure ? '' : ' dash'}"></i>${r.label || '走过的路'}</div>`).join(''))
       + '<div data-l="want"><i class="w"></i>想去</div><div data-l="been"><i class="b"></i>去过</div>'
     : '<div><i></i>本章主要地点</div>'

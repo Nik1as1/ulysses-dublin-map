@@ -36,6 +36,8 @@ for n, e in E.items():
             for g in re.findall(r'\{(\w+)\|', x['t']):
                 if g not in ids: say(f"{s['id']} 正文引用了不存在的注释 {g}")
             if re.search(r'[\[{][^|\]}]*[\]}]', x['t']): say(f"{s['id']} 有写坏的标记：{x['t'][:40]}")
+    for r in D['R']: # 路线的 s 是第几节，从 1 数起
+        if r['ep'] == int(n) and any(not 1 <= x <= len(e['scenes']) for x in r.get('s', [])): say(f"路线 {r.get('id')} 归到了不存在的节 {r['s']}")
     if nxt != len(t): say(f'只覆盖到第 {nxt - 1} 段，全章 {len(t)} 段')
     lost = [k for k, p in P.items() if p['ep'] == int(n) and k not in seen]
     if lost: say(f'这些地点正文里没提到：{lost}')
