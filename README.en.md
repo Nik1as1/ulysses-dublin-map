@@ -20,7 +20,7 @@ Nothing to install. Works on desktop and phone.
 
 *Ulysses* happens on real streets. It gets much easier once you know where everyone is, and whether a line is spoken or only thought. This page keeps both in view.
 
-**The interface, commentary and notes are in Chinese.** The English text of episodes 1–14 is included, with line numbers.
+**The interface, commentary and notes are in Chinese.** The English text of episodes 1–15 is included, with line numbers.
 
 ## Run your own copy
 
@@ -43,7 +43,7 @@ It opens `http://127.0.0.1:1904` in your browser.
 
 ## Status
 
-Episodes 1–14 are readable: 195 scenes, 983 passages, 2,066 notes, 419 places, 53 photos. Episodes 15–18 have only a time, a place and a one-line summary.
+Episodes 1–15 are readable: 225 scenes, 1142 passages, 2,345 notes, 458 places, 53 photos. Episodes 16–18 have only a time, a place and a one-line summary.
 
 The commentary was written by Claude and checked line by line against the English by other Claude instances. No Joyce scholar has reviewed it. Background facts were checked on the web too; what could not be confirmed is listed. Sources and open questions for episodes 2–11 are in [`research/`](research/) (in Chinese). It has not been tested on a real iPhone yet.
 
