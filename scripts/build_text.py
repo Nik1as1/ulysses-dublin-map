@@ -14,11 +14,22 @@ VERSE = {1: [105, 110, 112, 130, 169, 170, 171, 216, 217, 288, 290, 292, 364], 2
          4: [86, 136, 143, 145, 170], 5: [8, 44, 51, 73, 84], 6: [75, 169, 338], 7: [28, 218, 241, 270, 293, 373], 8: [6, 15, 17, 25, 57, 147, 325, 330],
          9: [10, 13, 37, 44, 53, 67, 110, 120, 274, 276, 344, 435, 445, 457, 462, 481],
          10: [526]} # 要保留换行的诗和歌
-TEI = {1: 'u01_telemachus', 2: 'u02_nestor', 3: 'u03_proteus', 4: 'u04_calypso', 5: 'u05_lotus-eaters', 6: 'u06_hades', 7: 'u07_aeolus', 8: 'u08_lestrygonians', 9: 'u09_scylla', 10: 'u10_wandering_rocks', 11: 'u11_sirens', 12: 'u12_cyclops', 13: 'u13_nausica', 14: 'u14_oxen', 15: 'u15_circe'}
-PIC = '[music: Gloria in excelsis Deo]' # 第九章那一行五线谱，古登堡文本里只写着 [Illustration]
+TEI = {1: 'u01_telemachus', 2: 'u02_nestor', 3: 'u03_proteus', 4: 'u04_calypso', 5: 'u05_lotus-eaters', 6: 'u06_hades', 7: 'u07_aeolus', 8: 'u08_lestrygonians', 9: 'u09_scylla', 10: 'u10_wandering_rocks', 11: 'u11_sirens', 12: 'u12_cyclops', 13: 'u13_nausica', 14: 'u14_oxen', 15: 'u15_circe', 16: 'u16_eumaeus', 17: 'u17_ithaca', 18: 'u18_penelope'}
+PIC = {9: '[music: Gloria in excelsis Deo]', 17: '[music: Little Harry Hughes]'} # 书里的乐谱，古登堡文本里只写着 [Illustration]
 def build(n):
     raw = [p for p in re.split(r'\n\s*\n', chap[n]) if p.strip() and not re.fullmatch(r'\s*(— I+ —|\*\s+\*\s+\*)\s*', p)] # 第十章片段之间的三个星号不算一段
-    raw = [p.replace('[Illustration]', PIC) for p in raw]
+    raw = [p.replace('[Illustration]', PIC.get(n, '[Illustration]')) for p in raw]
+    if n == 18: # 原书全章只有八个不分段的长句；为了好读，按 split18.txt 里的开头切成小段，一个字不改
+        cuts = [b.split('\n') for b in open(R+'/scripts/split18.txt', encoding='utf-8').read().strip().split('\n\n')]
+        out = []
+        for k, p in enumerate(raw):
+            p = ' '.join(p.split()); at = [0]
+            for c in cuts[k] if k < len(cuts) else []:
+                j = p.find(c, at[-1] + 1)
+                if j < 0: raise SystemExit(f'第 {k+1} 句里找不到：{c}')
+                at.append(j)
+            out += [p[x:y].strip() for x, y in zip(at, at[1:] + [len(p)])]
+        assert ' '.join(out) == ' '.join(' '.join(p.split()) for p in raw); raw = out
     paras = [' '.join(p.split()) for p in raw]
     x = open(f'{R}/source/tei/{TEI[n]}.xml', encoding='utf-8').read()
     toks, cur = [], None

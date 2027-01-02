@@ -89,6 +89,7 @@ h2{font-weight:600;font-size:1.3em;line-height:1.4;margin:0 0 8px;display:flex;g
 .beat.cut::before{content:"";position:absolute;left:0;top:12px;bottom:12px;border-left:2px dotted var(--blue)}
 .beat.mock::before{border-left-style:solid;opacity:.35}
 .beat .tone,.beat.cut small{display:block;font-size:var(--t1);color:var(--blue);font-weight:600}
+.beat .ask{display:block;color:var(--blue);font-weight:600;margin-bottom:2px}
 .pl,.gl{cursor:pointer;border-radius:4px}
 .pl{color:var(--blue);font-weight:600}
 .pl::before{content:"";display:inline-block;width:.5em;height:.5em;margin:0 .25em .06em .3em;box-sizing:content-box;border-radius:50%;border:2px solid var(--blue);background:var(--blue)}
